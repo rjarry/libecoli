@@ -171,6 +171,7 @@ static void count_references(struct ec_node *node, unsigned int refs)
 	for (i = 0; i < n; i++) {
 		ret = __ec_node_get_child(node, i, &child, &refs);
 		assert(ret == 0);
+		(void)ret;
 		count_references(child, refs);
 	}
 }
@@ -193,6 +194,7 @@ static void mark_freeable(struct ec_node *node, enum ec_node_free_state mark)
 	for (i = 0; i < n; i++) {
 		ret = ec_node_get_child(node, i, &child);
 		assert(ret == 0);
+		(void)ret;
 		mark_freeable(child, mark);
 	}
 }
@@ -213,6 +215,7 @@ static void reset_mark(struct ec_node *node)
 	for (i = 0; i < n; i++) {
 		ret = ec_node_get_child(node, i, &child);
 		assert(ret == 0);
+		(void)ret;
 		reset_mark(child);
 	}
 }
@@ -254,6 +257,7 @@ void ec_node_free(struct ec_node *node)
 		node->config = NULL;
 		n = ec_node_get_children_count(node);
 		assert(n == 0 || node->type->free_priv != NULL);
+		(void)n;
 		if (node->type->free_priv != NULL)
 			node->type->free_priv(node);
 		free(node->id);
@@ -412,6 +416,7 @@ static int __ec_node_iter(struct ec_node_iter *iter, struct ec_htable *seen_node
 	for (i = 0; i < n; i++) {
 		ret = ec_node_get_child(iter->node, i, &child_node);
 		assert(ret == 0);
+		(void)ret;
 		if (ec_htable_has_key(seen_nodes, child_node, sizeof(*child_node)))
 			continue;
 
@@ -538,6 +543,7 @@ __ec_node_dump(FILE *out, const struct ec_node *node, size_t indent, struct ec_d
 	for (i = 0; i < n; i++) {
 		ret = ec_node_get_child(node, i, &child);
 		assert(ret == 0);
+		(void)ret;
 		__ec_node_dump(out, child, indent + 1, dict);
 	}
 end:
