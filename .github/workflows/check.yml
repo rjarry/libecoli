@@ -64,6 +64,35 @@ jobs:
         if: ${{ ! github.event.pull_request.commits }}
       - run: make coverage
 
+  clang-ndebug:
+    if: ${{ github.actor != 'grout-bot' }}
+    runs-on: ubuntu-26.04
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      NEEDRESTART_MODE: l
+      COVERAGE: false
+      SANITIZE: none
+      BUILDTYPE: release
+      MESON_EXTRA_OPTS: --auto-features=enabled -Ddoc=disabled -Db_ndebug=true
+      CC: clang
+    steps:
+      - name: install system dependencies
+        run: |
+          set -xe
+          sudo apt-get update -qy
+          sudo apt-get install -qy --no-install-recommends \
+            clang \
+            libc-dev \
+            libedit-dev \
+            libreadline-dev \
+            libxml2-utils \
+            libyaml-dev \
+            meson \
+            ninja-build \
+            pkg-config
+      - uses: actions/checkout@v6
+      - run: make
+
   docs:
     if: ${{ github.actor != 'grout-bot' && github.event.pull_request.commits }}
     runs-on: ubuntu-24.04
